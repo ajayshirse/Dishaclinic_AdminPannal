@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" class="[font-size:16px] lg:[font-size:max(9px,min(0.957vw,1.7vh))]">
+ 
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login | DISHA CMS</title>
+<link rel="icon" href="assets/images/logo/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/images/logo/favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/images/logo/apple-touch-icon.png">
+<link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap%22
+        rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<style>
+        #lb::before { content: ""; width: 1.4rem; height: 1.4rem; background: currentColor;
+            -webkit-mask: var(--in) center / contain no-repeat; mask: var(--in) center / contain no-repeat;
+            --in: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3'/%3E%3C/svg%3E"); }
+</style>
+</head>
+ 
+<body class="m-0 bg-[#EAF7EF]">
+<main
+        class="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#EEF9F2] to-[#E3F4EA] font-[Inter,sans-serif]">
+<i class="absolute -top-48 right-[20%] h-[300px] w-[420px] rounded-full bg-[#D9F0E2] opacity-75"></i>
+<i class="absolute -bottom-32 -right-[8%] h-[48%] w-[62%] rounded-t-full bg-[#DAF1E3] opacity-80"></i>
+<i
+            class="absolute right-[3%] top-12 h-[90px] w-[132px] [background-image:radial-gradient(#BFE3CD_3px,transparent_3.5px)] [background-size:19px_19px]"></i>
+<i class="absolute bottom-[9%] right-[2.5%] h-14 w-14 text-[#C9E8D5]"><svg viewBox="0 0 24 24"
+                fill="currentColor" class="h-full w-full">
+<path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" />
+</svg></i>
+<i class="absolute bottom-[3%] right-[6.5%] h-9 w-9 text-[#C9E8D5]"><svg viewBox="0 0 24 24" fill="currentColor"
+                class="h-full w-full">
+<path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" />
+</svg></i>
+ 
+        <section
+            class="absolute inset-y-0 left-0 hidden w-[56.5%] overflow-hidden text-white [clip-path:polygon(0_0,100%_0,85.7%_100%,0_100%)] bg-[radial-gradient(110%_90%_at_25%_20%,#0B6B3F_0%,#075230_45%,#043A22_100%)] lg:block">
+<i class="absolute inset-0 bg-[radial-gradient(60%_50%_at_82%_32%,rgba(255,255,255,.07),transparent)]"></i>
+<svg class="pointer-events-none absolute right-0 top-0 h-[36.75rem] w-[59rem] max-w-none"
+                viewBox="0 0 945 588" fill="none">
+<defs>
+<linearGradient id="tb" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#0A5A38" />
+<stop offset=".5" stop-color="#0F7347" />
+<stop offset="1" stop-color="#083F27" />
+</linearGradient>
+<radialGradient id="cp" cx=".4" cy=".35" r=".8">
+<stop offset="0" stop-color="#14794D" />
+<stop offset="1" stop-color="#06311E" />
+</radialGradient>
+<linearGradient id="ht" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#1F9C69" />
+<stop offset="1" stop-color="#0F7A4B" />
+</linearGradient>
+</defs>
+<path
+                    d="M620 215C570 178 538 150 538 112 538 82 560 68 584 68 604 68 614 78 620 90 626 78 636 68 656 68 680 68 702 82 702 112 702 150 670 178 620 215Z"
+                    fill="url(#ht)" opacity=".55" />
+<path d="M556 140h38l12-26 14 52 14-64 14 38h54" stroke="#5BE0A6" stroke-width="3"
+                    stroke-linecap="round" stroke-linejoin="round" opacity=".55" />
+<ellipse cx="775" cy="412" rx="104" ry="92" fill="#031F13" opacity=".3" />
+<path d="M742 330C730 240 725 130 770 70 800 30 870 22 945 45" stroke="url(#tb)" stroke-width="24"
+                    stroke-linecap="round" />
+<path d="M737 320C726 240 721 132 765 68 795 28 868 18 945 41" stroke="#34B882" stroke-width="3"
+                    opacity=".25" stroke-linecap="round" />
+<path d="M835 350C890 322 930 285 945 240" stroke="url(#tb)" stroke-width="16" stroke-linecap="round" />
+<g transform="translate(755 385)">
+<circle r="98" fill="url(#cp)" stroke="#0A4E31" stroke-width="8" />
+<circle r="68" stroke="#25A06D" stroke-width="5" opacity=".65" />
+<circle r="58" fill="#08492C" />
+<circle r="30" fill="#0A5535" stroke="#14754A" stroke-width="3" />
+<circle r="5" fill="#052E1C" />
+</g>
+</svg>
+<svg class="pointer-events-none absolute bottom-0 left-0 h-[42%] w-full" viewBox="0 0 945 400"
+                preserveAspectRatio="none" fill="none">
+<path d="M0 170C220 90 470 150 650 40 740-10 850 0 945 30V400H0Z" fill="#0F7B4A" opacity=".35" />
+<path d="M0 170C220 90 470 150 650 40 740-10 850 0 945 30" stroke="#3CC088" stroke-width="2"
+                    opacity=".25" />
+<path d="M0 270C250 200 480 280 700 190 790 155 870 175 945 205V400H0Z" fill="#04301D" opacity=".55" />
+</svg>
+<svg class="pointer-events-none absolute bottom-0 left-0 h-[18.75rem] w-[12.5rem]" viewBox="0 0 200 300"
+                fill="none">
+</svg>
+<div class="relative z-[2] flex h-full flex-col pb-16 pl-[4.625rem] pt-[5.5rem]">
+<div class="flex items-center gap-[1.125rem] text-[1.875rem] font-bold leading-none">
+<div class="grid h-[4.875rem] w-[4.875rem] place-items-center rounded-[1.25rem] bg-white p-2"><img
+                            class="h-full w-full object-contain" src="assets/images/logo/emblem.png"
+                            alt="DISHA Clinic logo"></div><span>DISHA CMS</span>
+</div>
+<h2
+                    class="mt-[6.9rem] whitespace-nowrap !text-white text-[2.875rem] font-bold leading-[3.5625rem] tracking-[-0.01em]">
+                    Manage the <em class="not-italic text-[#6FE3A8]">DISHA Clinic</em><br>website in one
+                    calm<br>workspace.</h2>
+<p class="mt-[1.56rem] whitespace-nowrap text-[1.45rem] leading-[2.06rem] text-white/90">Services,
+                    blogs, pages and settings,<br>all in one place.</p>
+<div class="mt-[1.7rem] h-[3px] w-[7.5rem] rounded bg-gradient-to-r from-[#6FE3A8] to-transparent">
+</div>
+<div class="mt-[2.6rem] flex items-center">
+<div class="flex items-center gap-[1.125rem] px-7 text-[0.9375rem] leading-[1.35] pl-0"><span
+                            class="grid h-14 w-14 flex-none place-items-center rounded-full bg-white/10"><i
+                                data-lucide="line-chart" class="h-6 w-6"></i></span><span>Manage<br>Content</span></div>
+<div
+                        class="flex items-center gap-[1.125rem] px-7 text-[0.9375rem] leading-[1.35] border-l border-white/30">
+<span class="grid h-14 w-14 flex-none place-items-center rounded-full bg-white/10"><i
+                                data-lucide="settings" class="h-6 w-6"></i></span><span>Update<br>Settings</span></div>
+<div
+                        class="flex items-center gap-[1.125rem] px-7 text-[0.9375rem] leading-[1.35] border-l border-white/30">
+<span class="grid h-14 w-14 flex-none place-items-center rounded-full bg-white/10"><i
+                                data-lucide="file-text" class="h-6 w-6"></i></span><span>Grow Your<br>Clinic
+                            Online</span></div>
+</div>
+<div class="mt-auto flex items-center gap-2.5 text-[0.97rem] text-white/80"><i
+                        data-lucide="shield-check" class="h-[1.4rem] w-[1.4rem] text-[#6FE3A8]"></i>Authorised
+                    administrators only.</div>
+</div>
+</section>
+ 
+        <section
+            class="relative z-[3] grid min-h-screen place-items-center p-6 lg:absolute lg:inset-y-0 lg:left-[55%] lg:right-0 lg:p-0">
+<form id="lf"
+                class="w-full max-w-[35.6rem] rounded-[1.6rem] bg-white p-8 shadow-[0_24px_70px_rgba(6,75,46,.14)] sm:p-[2.375rem]"
+                novalidate>
+<div class="flex items-center justify-center gap-4">
+<div
+                        class="grid h-[4.4rem] w-[4.4rem] place-items-center rounded-[1.1rem] border border-[#D6EADD] bg-white p-1.5 shadow-[0_4px_18px_rgba(6,75,46,.12)]">
+<img class="h-full w-full object-contain" src="assets/images/logo/emblem.png"
+                            alt="DISHA Clinic logo"></div>
+<h1 class="text-[1.75rem] font-bold text-[#064B2E] sm:text-4xl">Admin login</h1>
+</div>
+<p class="mb-4 mt-3 text-center text-base text-[#5F6F68] sm:text-[1.25rem]">Sign in to continue to the
+                    dashboard.</p>
+<div
+                    class="mb-5 flex items-center gap-3 text-[#2DB77A] before:h-px before:flex-1 before:bg-[#D6EADD] after:h-px after:flex-1 after:bg-[#D6EADD]">
+<i data-lucide="activity" class="h-[1.6rem] w-[1.6rem]"></i></div>
+<p class="mb-4 text-sm font-semibold text-[#087A43]" id="okm" role="status" hidden></p>
+<label class="mb-2.5 flex items-center gap-3 text-[1.2rem] font-semibold text-[#0A3D28]" for="ln"><i
+                        data-lucide="user-round" class="h-5 w-5 text-[#0B7A47]"></i>Login Number</label>
+<div class="relative"><i data-lucide="user-round"
+                        class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#6B7C74]"></i><input
+                        class="h-[3.375rem] w-full rounded-xl border border-[#D9E3DD] bg-white pl-12 pr-12 text-[1.15rem] text-[#1E3A2E] outline-none placeholder:text-[#8A9A92] focus:border-[#0B7A47] focus:ring-4 focus:ring-[#0B7A47]/15"
+                        id="ln" type="text" inputmode="numeric" autocomplete="username" maxlength="12"
+                        placeholder="Enter login number"></div>
+<p class="err-msg" id="lne" hidden></p>
+<label class="mb-2.5 flex items-center gap-3 text-[1.2rem] font-semibold text-[#0A3D28] mt-5"
+                    for="pw"><i data-lucide="lock" class="h-5 w-5 text-[#0B7A47]"></i>Password</label>
+<div class="relative"><i data-lucide="user-round"
+                        class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#6B7C74]"></i><input
+                        class="h-[3.375rem] w-full rounded-xl border border-[#D9E3DD] bg-white pl-12 pr-12 text-[1.15rem] text-[#1E3A2E] outline-none placeholder:text-[#8A9A92] focus:border-[#0B7A47] focus:ring-4 focus:ring-[#0B7A47]/15"
+                        id="pw" type="password" autocomplete="current-password" placeholder="Enter password"><button
+                        type="button" id="eye"
+                        class="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center text-[#5F6F68]"
+                        aria-label="Show or hide password"><i data-lucide="eye" class="h-5 w-5"></i></button></div>
+<p class="err-msg" id="pwe" hidden></p>
+<div class="mt-5 flex items-center justify-between text-[1.12rem] text-[#1E3A2E]"><label
+                        class="flex items-center gap-3.5"><input type="checkbox" id="rm"
+                            class="h-[1.6rem] w-[1.6rem] rounded accent-[#0B7A47]"> Remember me</label><a href="#"
+                        id="fp" class="font-medium text-[#087A43]">Forgot password?</a></div>
+<button type="submit" id="lb"
+                    class="mt-[1.4rem] flex h-[3.55rem] w-full items-center justify-center gap-3 rounded-full bg-gradient-to-b from-[#0B8A50] to-[#064B2E] text-[1.3rem] font-semibold text-white shadow-[0_10px_24px_rgba(6,75,46,.28)]">Login</button>
+<p class="err-msg mt-3 text-center" id="fe" hidden></p>
+</form>
+<form id="f1" class="card w-full max-w-md p-8" novalidate hidden>
+<h1 class="text-2xl font-extrabold">Forgot password</h1>
+<p class="text-[#60736B] mt-1 mb-5">Enter your verified recovery email to receive a 6-digit OTP.</p>
+<label class="lbl" for="f1n">Email address</label>
+<input class="input" id="f1n" type="email" autocomplete="email" placeholder="you@example.com">
+<p class="err-msg" id="f1e" hidden></p>
+<button class="btn btn-primary w-full mt-6" type="submit" id="f1b">Send OTP</button>
+<p class="err-msg mt-3 text-center" id="f1x" hidden></p>
+<p class="mt-4 text-center text-sm"><a href="#" class="text-[#087A43] font-semibold" data-back>Back to
+                        sign in</a></p>
+</form>
+<form id="f2" class="card w-full max-w-md p-8" novalidate hidden>
+<h1 class="text-2xl font-extrabold">Reset password</h1>
+<p class="text-[#60736B] mt-1 mb-5" id="f2m" role="status"></p>
+<label class="lbl" for="f2o">6-digit OTP</label>
+<input class="input" id="f2o" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6"
+                    placeholder="Enter OTP">
+<p class="err-msg" id="f2oe" hidden></p>
+<label class="lbl mt-4" for="f2p">New password</label>
+<div class="relative"><input class="input pr-11" id="f2p" type="password" autocomplete="new-password"
+                        placeholder="Enter new password"><button type="button"
+                        class="icon-btn absolute right-1 top-[0.1875rem]" data-eye="f2p"
+                        aria-label="Show or hide new password"><i data-lucide="eye"></i></button></div>
+<p class="hint" id="f2h" aria-live="polite">Use 8 or more characters with at least one letter and one
+                    number.</p>
+<p class="err-msg" id="f2pe" hidden></p>
+<label class="lbl mt-4" for="f2c">Confirm password</label>
+<div class="relative"><input class="input pr-11" id="f2c" type="password" autocomplete="new-password"
+                        placeholder="Re-enter new password"><button type="button"
+                        class="icon-btn absolute right-1 top-[0.1875rem]" data-eye="f2c"
+                        aria-label="Show or hide confirm password"><i data-lucide="eye"></i></button></div>
+<p class="err-msg" id="f2ce" hidden></p>
+<button class="btn btn-primary w-full mt-6" type="submit" id="f2b">Change password</button>
+<p class="err-msg mt-3 text-center" id="f2x" hidden></p>
+<div class="mt-4 flex items-center justify-between text-sm">
+<a href="#" class="text-[#087A43] font-semibold" data-back>Back to sign in</a>
+<button type="button" class="font-semibold text-[#087A43] disabled:opacity-50" id="f2r">Resend
+                        OTP</button>
+</div>
+</form>
+</section>
+</main>
+<script src="assets/js/login.js"></script>
+</body>
+ 
+</html>

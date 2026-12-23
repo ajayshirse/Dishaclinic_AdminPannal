@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width,initial-scale=1">
+   <title>Testimonials | DISHA CMS</title>
+   <link rel="icon" href="../assets/images/logo/favicon-32.png" type="image/png" sizes="32x32">
+   <link rel="icon" href="../assets/images/logo/favicon.png" type="image/png" sizes="192x192">
+   <link rel="apple-touch-icon" href="../assets/images/logo/apple-touch-icon.png">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet">
+   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+   <link rel="stylesheet" href="../assets/css/style.css">
+   <link rel="stylesheet" href="../assets/css/components.css">
+   <link rel="stylesheet" href="../assets/css/cms.css">
+   <style>
+      /* ===== Testimonials: manual reviews ===== */
+      .tm-note {
+         font-size: 11.5px;
+         font-weight: 700;
+         padding: 2px 9px;
+         border-radius: 99px;
+         border: 1px solid transparent;
+         white-space: nowrap
+      }
+
+      .tm-note.n-unsaved {
+         background: #FDF3D8;
+         color: #8A6A12;
+         border-color: #EBD28C
+      }
+
+      .tm-note.n-wait {
+         background: #EEF1EF;
+         color: #60736B;
+         border-color: #DCE4DF
+      }
+
+      .tm-rate {
+         display: flex;
+         align-items: center;
+         gap: 2px;
+         height: 44px
+      }
+
+      .tm-rate button {
+         border: 0;
+         background: none;
+         padding: 0 2px;
+         font-size: 28px;
+         line-height: 1;
+         color: #D5DDD8;
+         cursor: pointer;
+         transition: color .15s, transform .15s
+      }
+
+      .tm-rate button.on {
+         color: #E0A526
+      }
+
+      .tm-rate button:hover {
+         transform: scale(1.12)
+      }
+
+      .tm-rate button:focus-visible {
+         outline: 2px solid var(--ag);
+         outline-offset: 2px;
+         border-radius: 6px
+      }
+
+      .tm-rate small {
+         margin-left: 10px;
+         font-size: 12.5px;
+         font-weight: 600;
+         color: var(--tx2)
+      }
+
+      .tm-err {
+         margin-top: 4px;
+         font-size: 12.5px;
+         font-weight: 600;
+         color: #B03226
+      }
+
+      .tm-empty {
+         grid-column: 1/-1;
+         text-align: center;
+         padding: 44px 24px;
+         border: 1px dashed #BFD8C9;
+         border-radius: 22px;
+         background: linear-gradient(180deg, #F7FBF8, #fff)
+      }
+
+      .tm-empty-i {
+         display: inline-grid;
+         place-items: center;
+         width: 64px;
+         height: 64px;
+         border-radius: 20px;
+         color: #fff;
+         background: linear-gradient(140deg, #064B2E, #10975A);
+         box-shadow: 0 16px 26px -16px rgba(6, 75, 46, .9)
+      }
+
+      .tm-empty h3 {
+         margin: 14px 0 4px;
+         font: 800 20px 'Plus Jakarta Sans', Inter, sans-serif;
+         color: var(--pg)
+      }
+
+      .tm-empty p {
+         color: var(--tx2);
+         margin: 0 auto 18px;
+         max-width: 460px
+      }
+
+      .tm-tabs {
+         display: flex;
+         gap: 6px;
+         margin: 14px 0 14px;
+         border-bottom: 1px solid #DCEAE1
+      }
+
+      .tm-tabs button {
+         border: 0;
+         background: none;
+         padding: 10px 16px;
+         font: 600 14px Inter, sans-serif;
+         color: var(--tx2);
+         cursor: pointer;
+         border-bottom: 3px solid transparent;
+         margin-bottom: -1px
+      }
+
+      .tm-tabs button.on {
+         color: var(--pg);
+         border-bottom-color: #10975A
+      }
+
+      .tm-tabs button i {
+         font-style: normal;
+         margin-left: 6px;
+         font-size: 12px;
+         background: #EEF4F0;
+         border-radius: 99px;
+         padding: 1px 8px
+      }
+
+      .tm-sum {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 8px 18px;
+         align-items: center;
+         margin: 0 0 14px;
+         font-size: 13px;
+         color: var(--tx2)
+      }
+
+      .tm-sum b {
+         color: var(--pg)
+      }
+
+      .tm-site {
+         width: 100%;
+         height: 100%;
+         min-height: 640px;
+         border: 1px solid var(--bd);
+         border-radius: 12px;
+         background: #fff;
+         display: block;
+         margin: 0 auto
+      }
+
+      .tm-pubbox {
+         height: 74vh;
+         min-height: 560px
+      }
+
+      .tm-pvbar {
+         display: flex;
+         flex-wrap: wrap;
+         align-items: center;
+         gap: 8px;
+         margin-bottom: 10px
+      }
+
+      .tm-warn {
+         padding: 8px 12px;
+         border-radius: 10px;
+         background: #FDF3D8;
+         border: 1px solid #EBD28C;
+         color: #6B5210;
+         font-size: 13px;
+         margin-bottom: 10px
+      }
+
+      .tm-json {
+         width: 100%;
+         min-height: 320px;
+         font: 12px/1.5 ui-monospace, Menlo, monospace;
+         white-space: pre
+      }
+
+      .tm-thumb {
+         font: 800 26px/1 'Plus Jakarta Sans', Inter, sans-serif;
+         color: #fff;
+         background: linear-gradient(140deg, #064B2E, #10975A)
+      }
+
+      .sv-row.is-off .tm-thumb {
+         filter: grayscale(.8);
+         opacity: .7
+      }
+
+      .tm-sub {
+         margin: 4px 0 0;
+         display: -webkit-box;
+         -webkit-line-clamp: 2;
+         -webkit-box-orient: vertical;
+         overflow: hidden;
+         overflow-wrap: anywhere;
+         white-space: pre-line
+      }
+
+      .tm-stars {
+         color: #E0A526;
+         letter-spacing: 1.5px;
+         font-size: 15px;
+         white-space: nowrap
+      }
+
+      .tm-rate {
+         display: flex;
+         align-items: center;
+         gap: 2px;
+         height: 44px
+      }
+   </style>
+</head>
+
+<body data-page="testimonials">
+   <div id="app"></div>
+   <script src="../assets/js/data.js"></script>
+   <script src="../assets/js/site-content.js"></script>
+   <script src="../assets/js/schema.js"></script>
+   <script src="../assets/js/app.js"></script>
+   <script src="../assets/js/crud.js"></script>
+   <script src="../assets/js/modules.js"></script>
+   <script src="../assets/js/config.js"></script>
+   <script src="../assets/js/cms.js"></script>
+   <script src="../assets/js/api.js"></script>
+   <script src="../assets/js/mods.js"></script>
+   <script>
+      /* DISHA CMS – Testimonials: connection to the Spring Boot backend.
+         GET  /api/testimonials/draft      PUT /api/testimonials/draft (whole list)     POST /api/testimonials/publish
+         GET  /api/testimonials/published  (the public website uses GET /api/public/testimonials)
+         Uses the login cookie (credentials: include). One silent /api/auth/refresh on 401, then back to the login page. */
+      (function () {
+         const BASE = window.DISHA_API_BASE || ('http://' + (location.hostname || 'localhost') + ':9094');
+
+         const raw = (path, o) => fetch(BASE + path, Object.assign({ credentials: 'include', headers: { 'Content-Type': 'application/json' } }, o));
+
+         async function http(path, method, body) {
+            const o = { method: method || 'GET' };
+            if (body !== undefined) o.body = JSON.stringify(body);
+            let r;
+            try { r = await raw(path, o); }
+            catch (_) { throw new Error('Cannot reach the server. Check that the backend is running.'); }
+            if (r.status === 401) {
+               try { const rf = await raw('/api/auth/refresh', { method: 'POST' }); if (rf.ok) r = await raw(path, o); } catch (_) { }
+               if (r.status === 401) { location.href = '../login.html'; throw new Error('Your session has expired. Please sign in again.'); }
+            }
+            let data = null;
+            try { data = await r.json(); } catch (_) { }
+            if (!r.ok) throw new Error((data && data.message) || ('The server returned an error (' + r.status + ').'));
+            return data;
+         }
+
+         /* only the fields of the contract are sent */
+         const out = t => ({
+            id: t.id == null ? null : String(t.id),
+            reviewerName: t.reviewerName,
+            reviewText: t.reviewText,
+            rating: t.rating,
+            reviewDate: t.reviewDate,
+            status: 'DRAFT',
+            visible: t.visible !== false,
+            displayOrder: t.displayOrder
+         });
+
+         window.TestimonialsAPI = {
+            getDraft: () => http('/api/testimonials/draft'),
+            saveDraft: list => http('/api/testimonials/draft', 'PUT', list.map(out)),
+            publish: () => http('/api/testimonials/publish', 'POST'),
+            getPublished: () => http('/api/testimonials/published')
+         };
+      })();
+   </script>
+   <script>
+      /* DISHA CMS – Testimonials module (manual review management only; no Google / third-party review services)
+      
+         Workflow:  Add / Edit / Delete  ->  Save Changes  ->  Preview Website  ->  Publish  ->  Published Preview
+         ┌ Draft data      Content.d.testimonials     localStorage 'disha:content'      written ONLY by "Save Changes"
+         └ Published data  Content.p.testimonials     localStorage 'disha:contentPub'   written ONLY by "Publish"
+         Nothing here touches the real website: both previews open the website copy inside this admin panel
+         (assets/site/index.html, same header / footer / Patient Reviews section) and its preview bridge builds the review cards
+         from the data below. The cards are never hard-coded.
+      
+         ── JSON contract (what the future Spring Boot + MySQL API should send and receive) ──────────────
+         Testimonial
+         {
+           "id":           "t8k2m1x",         // string (opaque; BIGINT in MySQL is fine)
+           "reviewerName": "Rahul Sharma",    // required, max 100 characters
+           "reviewText":   "Excellent care…", // required, max 1000 characters
+           "rating":       5,                 // required, integer 1..5
+           "reviewDate":   "2026-12-10",      // required, ISO date (yyyy-MM-dd), not in the future
+           "status":       "PUBLISHED",       // "DRAFT" | "PUBLISHED"
+           "visible":      true,              // false = hidden from the website, still kept in the admin
+           "displayOrder": 1                  // integer >= 1, 1 appears first, unique, no gaps
+         }
+         Save Changes -> PUT  /api/testimonials/draft      body: Testimonial[]   (replaces the saved draft set)
+         Preview      -> GET  /api/testimonials/draft      (the preview renders the saved draft set)
+         Publish      -> POST /api/testimonials/publish    (copies the draft set to the published set)
+         Published Preview -> GET /api/testimonials/published
+         Public site  -> GET  /api/public/testimonials     (published set only, ordered by displayOrder)
+         ───────────────────────────────────────────────────────────────────────────────────────────── */
+      (function () {
+         const C = Content, M = window.Modules, U = 'testimonials';
+         const MAX_NAME = 100, MAX_TEXT = 1000;
+         const SITE = '../assets/site/index.html';
+
+         /* ---------- small helpers ---------- */
+         const pad = n => String(n).padStart(2, '0');
+         const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) };
+         const parseD = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null };
+         const fmtD = s => { const d = parseD(s); return d ? d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : (s || '') };
+         const monthYear = s => { const d = parseD(s); return d ? d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : (s || '') };
+         const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+         const inits = n => (String(n || '').trim().split(/\s+/).map(w => w.replace(/^[^\p{L}\p{N}]+/u, '')[0] || '').filter(Boolean).slice(0, 2).join('') || '?').toUpperCase();
+         const validDate = s => { const d = parseD(s); return !!d && d.getMonth() === +s.slice(5, 7) - 1 && s <= today() };
+         const clone = o => JSON.parse(JSON.stringify(o));
+
+         /* ---------- data mapping: draft-store record  <->  JSON payload ----------
+            The stores keep the field names the rest of the admin panel already reads (name, text, rating, date, order, status). */
+         const byOrder = (a, b) => ((+a.order || 9999) - (+b.order || 9999)) || String(b.date).localeCompare(String(a.date));
+         const toCore = r => ({
+            id: String(r.id), reviewerName: String(r.name || '').trim(), reviewText: String(r.text || '').trim(),
+            rating: Math.min(5, Math.max(1, Math.round(+r.rating) || 5)), reviewDate: /^\d{4}-\d{2}-\d{2}/.test(r.date || '') ? String(r.date).slice(0, 10) : today(), visible: r.status !== 'Hidden', displayOrder: 0
+         });
+         const toRecord = p => ({ id: p.id, name: p.reviewerName, text: p.reviewText, rating: p.rating, date: p.reviewDate, status: p.visible === false ? 'Hidden' : 'Approved', order: p.displayOrder });
+         const renumber = l => l.slice().sort((a, b) => a.displayOrder - b.displayOrder).map((x, i) => ({ ...x, displayOrder: i + 1 }));
+         const fromRecords = a => renumber((Array.isArray(a) ? a : []).slice().sort(byOrder).map((r, i) => ({ ...toCore(r), displayOrder: i + 1 })));
+         const place = (list, item, pos) => {
+            const rest = list.filter(x => x.id !== item.id).sort((a, b) => a.displayOrder - b.displayOrder);
+            rest.splice(Math.min(Math.max(Math.round(+pos) || rest.length + 1, 1), rest.length + 1) - 1, 0, item); return rest.map((x, i) => ({ ...x, displayOrder: i + 1 }))
+         };
+         const CONTENT = ['reviewerName', 'reviewText', 'rating', 'reviewDate', 'visible'];
+         const sameContent = (a, b) => !!a && !!b && CONTENT.every(k => a[k] === b[k]);
+         const ser = l => JSON.stringify(renumber(l).map(x => [x.id, x.reviewerName, x.reviewText, x.rating, x.reviewDate, x.visible !== false, x.displayOrder]));
+
+         /* ---------- load the SAVED draft and the PUBLISHED copy (kept apart) ---------- */
+         const API = window.TestimonialsAPI;
+         let DRAFT = [], PUB = [];   /* what the server last returned: saved draft set / published set */
+         const savedDraft = () => DRAFT.map(x => ({ ...x }));
+         const published = () => PUB.map(x => ({ ...x }));
+         const syncStore = () => { C.d.testimonials = DRAFT.map(toRecord); if (C.p) C.p.testimonials = PUB.map(toRecord) };   /* in memory only, for the other admin screens */
+         const loadAll = async () => { const d = await API.getDraft(), p = await API.getPublished(); DRAFT = d; PUB = p; syncStore() };
+
+         /* ---------- the website preview frame ----------
+            Opens the real website copy and sends it the review list. The site's preview bridge rebuilds the Patient Reviews carousel
+            with one card per review, using the site's own card markup and styles. */
+         function mountSite(host, rows, onStatus) {
+            host.innerHTML = '';
+            const fr = document.createElement('iframe'); fr.className = 'tm-site'; fr.title = 'Website preview'; fr.src = SITE; host.appendChild(fr);
+            let done = false, tries = 0;
+            const msg = { t: 'apply', pairs: [], hides: rows.length ? [] : [{ sel: 'section.reviews' }], cards: { reviews: rows } };
+            const onmsg = e => {
+               if (e.source !== fr.contentWindow) return; const m = e.data || {};
+               if (m.t === 'done') { done = true; onStatus && onStatus(m) }
+            };
+            addEventListener('message', onmsg);
+            const stop = () => { clearInterval(iv); removeEventListener('message', onmsg) };
+            const iv = setInterval(() => {
+               if (!document.body.contains(fr)) { stop(); return } if (done || ++tries > 160) { clearInterval(iv); return }
+               try { fr.contentWindow.postMessage(msg, '*') } catch (_) { }
+            }, 300);
+            return stop
+         }
+
+         /* ---------- one review row (same layout as the Services list) ---------- */
+         function row(r, n, isPub, unsaved, canMove, first, last) {
+            const hid = r.visible === false, nm = esc(r.reviewerName), tag = unsaved ? '<span class="sv-tag">Unsaved</span>' : (!isPub && !hid ? '<span class="sv-tag">Not published yet</span>' : '');
+            return `<article class="sv-row ${isPub ? '' : 'is-draft'} ${hid ? 'is-off' : ''}" data-id="${esc(r.id)}"><span class="sv-no">${String(n).padStart(2, '0')}</span>
+  <div class="sv-thumb tm-thumb" aria-hidden="true">${esc(inits(r.reviewerName))}</div>
+  <div class="sv-main"><h3>${nm}${tag}</h3><p class="tm-sub">${esc(r.reviewText)}</p></div>
+  <div class="sv-facts"><span class="tm-stars" role="img" aria-label="${r.rating} out of 5 stars">${stars(r.rating)}</span><span>${ic('calendar')}${esc(fmtD(r.reviewDate))}</span></div>
+  <div class="sv-st">${badge(hid ? 'Hidden' : isPub ? 'Published' : 'Draft')}<label class="sv-vis" title="Show this review on the website"><span class="switch"><input type="checkbox" data-vis="${esc(r.id)}" ${hid ? '' : 'checked'} aria-label="Show review by ${nm} on the website"><span></span></span><em>${hid ? 'Hidden' : 'Visible'}</em></label></div>
+  <div class="sv-ctl"><span class="sv-mv"><button type="button" class="icon-btn" data-mv="-1" data-id="${esc(r.id)}" ${canMove && !first ? '' : 'disabled'} title="Show earlier on the website" aria-label="Move earlier">${ic('arrow-up')}</button><button type="button" class="icon-btn" data-mv="1" data-id="${esc(r.id)}" ${canMove && !last ? '' : 'disabled'} title="Show later on the website" aria-label="Move later">${ic('arrow-down')}</button></span><button type="button" class="icon-btn danger" data-del="${esc(r.id)}" title="Delete this review" aria-label="Delete review by ${nm}">${ic('trash-2')}</button><button type="button" class="btn btn-ghost btn-sm" data-pvw="1" title="Preview the website">${ic('eye')}Preview</button><button type="button" class="btn btn-primary btn-sm" data-edit="${esc(r.id)}" title="Edit review by ${nm}">${ic('pencil')}Edit</button></div>
+ </article>`}
+
+         /* ---------- module ---------- */
+         /* ---- the website's existing review cards -> this list ----
+            They are live today, so the first time this page opens with nothing saved yet (no draft and no published reviews), they are read from the
+            website page itself (assets/site/index.html), saved as a draft through the API (never auto-published), and can then be edited, hidden or deleted
+            like any other review. Runs once (a flag in this browser stops it from repeating). */
+         const IMPORT_FLAG = 'disha:tmSiteImported';
+         const flagged = () => { try { return localStorage.getItem(IMPORT_FLAG) === '1' } catch (_) { return false } };
+         const setFlag = () => { try { localStorage.setItem(IMPORT_FLAG, '1') } catch (_) { } };
+         const cardDate = t => { const d = new Date('1 ' + String(t || '').trim()); if (isNaN(d)) return today(); const s = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-01'; return s > today() ? today() : s };
+         async function readSiteCards() {
+            const doc = new DOMParser().parseFromString(await (await fetch(SITE)).text(), 'text/html');
+            return [...doc.querySelectorAll('[data-rv] .rv-track article.rv')].map(a => {
+               const q = x => a.querySelector(x), st = q('.stars');
+               return {
+                  reviewerName: ((q('.rv-h b') || {}).textContent || '').trim().slice(0, MAX_NAME), reviewText: ((q('p') || {}).textContent || '').trim().slice(0, MAX_TEXT),
+                  rating: Math.min(5, Math.max(1, +((st && st.getAttribute('aria-label') || '5').match(/\d/) || [5])[0])), reviewDate: cardDate((q('.rv-h small') || {}).textContent)
+               }
+            })
+               .filter(r => r.reviewerName && r.reviewText && !/^\s*\[/.test(r.reviewerName) && !/^\s*\[/.test(r.reviewText))   /* skip the website's "[Paste a real review]" placeholders */
+         }
+         async function importSiteReviews() {
+            if (flagged() || DRAFT.length || PUB.length) return 0;
+            const cards = await readSiteCards();
+            if (!cards.length) return 0;
+            await API.saveDraft(cards.map((r, i) => ({ ...r, id: null, visible: true, displayOrder: i + 1 })));
+            /* Saved as a DRAFT only: nothing reaches the public website until the admin clicks Publish. */
+            DRAFT = await API.getDraft(); syncStore(); setFlag();
+            return cards.length
+         }
+
+         const render = root => {
+            const st = { q: '', f: 'all', tab: 'manage' };
+            let W = savedDraft(), saved = savedDraft();
+            const isDirty = () => ser(W) !== ser(saved);
+            const hasPending = () => ser(saved) !== ser(published());
+
+            root.innerHTML = pageHead('Testimonials', 'Add and manage the patient reviews shown on the website.', `<button type="button" class="btn hb-save" data-pg="sd">${ic('save')}Save Changes</button><button type="button" class="btn btn-primary" id="tmAdd">${ic('plus')}Add Review</button>`)
+               + notice('Add, edit or delete reviews, then click <b>Save Changes</b> (here or <b>Save Draft</b> in the top bar) to keep them as a draft; nothing is published. The <b>Preview</b> button shows the full website, with a switch for Saved draft or Published, and <b>Publish</b> (rocket) updates the published copy. The live website is not changed. Add only genuine reviews you have the patient\u2019s consent to display.')
+               + `<section id="tmManage"><div class="tm-sum" id="tmSum"></div>
+    <div class="pm-tools"><div class="search"><i data-lucide="search"></i><input class="input" id="tmQ" placeholder="Search reviews…" aria-label="Search reviews"></div><div class="pm-seg" id="tmSeg" role="group" aria-label="Filter by status"></div></div>
+    <div class="sv-list" id="tmL"></div></section>`;
+
+            /* ---- top bar: same position and style as the other modules ---- */
+            Page.TB(Page.tbHtml(), act => { if (act === 'pv') preview(); else if (act === 'sd') save(); else if (act === 'pb') publish() });
+            addEventListener('beforeunload', e => { if (isDirty()) { e.preventDefault(); e.returnValue = '' } });
+
+            function paintStatus() { const b = $('#stb'); if (b) b.innerHTML = badge(isDirty() ? 'Unsaved changes' : hasPending() ? 'Draft saved' : 'Published') }
+
+            /* ---- list ---- */
+            function draw() {
+               const P = published(), pm = new Map(P.map(x => [x.id, x])), sm = new Map(saved.map(x => [x.id, x]));
+               const isPub = r => sameContent(r, pm.get(r.id));
+               const n = { all: W.length, pub: W.filter(isPub).length }; n.draft = n.all - n.pub;
+               $('#tmSeg', root).innerHTML = [['all', 'All'], ['pub', 'Published'], ['draft', 'Not published']].map(([k, l]) => `<button type="button" data-f="${k}" class="${st.f === k ? 'on' : ''}" aria-pressed="${st.f === k}">${l}<i>${n[k]}</i></button>`).join('');
+               const nw = saved.filter(r => !sameContent(r, pm.get(r.id))).length, gone = P.filter(r => !sm.has(r.id)).length;
+               $('#tmSum').innerHTML = `<span><b>${saved.length}</b> saved draft review${saved.length === 1 ? '' : 's'}</span><span><b>${P.length}</b> published</span>`
+                  + (nw || gone ? `<span>Waiting to publish: <b>${nw}</b> new/edited${gone ? `, <b>${gone}</b> deleted` : ''}</span>` : '')
+                  + (isDirty() ? '<span class="tm-note n-unsaved">Unsaved changes – click Save Changes</span>' : '');
+               const q = st.q.trim().toLowerCase(), canMove = st.f === 'all' && !q;
+               const rows = W.filter(r => (st.f === 'all' || (st.f === 'pub') === isPub(r)) && (!q || (r.reviewerName + ' ' + r.reviewText).toLowerCase().includes(q)));
+               $('#tmL', root).innerHTML = !W.length
+                  ? `<div class="tm-empty"><span class="tm-empty-i">${ic('message-square-quote', 'w-7 h-7')}</span><h3>No reviews yet</h3><p>Add your first patient review, then click Save Changes.</p><button type="button" class="btn btn-primary" id="tmAdd2">${ic('plus')}Add Review</button></div>`
+                  : rows.length ? `<div class="sv-lh" aria-hidden="true"><span>Review</span><span>Details</span><span>Status</span><span></span></div>`
+                     + rows.map((r, i) => row(r, r.displayOrder, isPub(r), !sameContent(r, sm.get(r.id)) || (sm.get(r.id) && sm.get(r.id).displayOrder !== r.displayOrder), canMove, i === 0, i === rows.length - 1)).join('')
+                     + `<button type="button" class="sv-new" id="tmAdd2">${ic('plus-circle', 'w-5 h-5')}<b>Add a new review</b><small>Stays a draft until you Publish</small></button>`
+                     : `<div class="pm-none">${empty('search-x', 'No reviews found', 'Try a different search or filter.')}</div>`;
+               paintStatus(); icons()
+            }
+            const touch = () => draw();
+
+            /* ---- Save Changes: draft store only. Never touches the published copy. ---- */
+            let busy = false;
+            async function save() {
+               if (busy) return false;
+               if (!isDirty()) { Toast.show(W.length || saved.length ? 'No new changes to save.' : 'Nothing to save yet.'); return true }
+               busy = true;
+               try { const list = await API.saveDraft(W); DRAFT = list; syncStore(); W = savedDraft(); saved = savedDraft() }   /* the server assigns the real ids */
+               catch (e) { Toast.show(e.message, 'error'); return false }
+               finally { busy = false }
+               draw(); Toast.show('Changes saved as draft. Nothing was published.'); return true
+            }
+
+            /* ---- Publish: copies the SAVED draft to the published copy ---- */
+            async function publish() {
+               if (isDirty()) { Toast.show('You have unsaved changes. Click Save Changes first, then Publish.', 'error'); return }
+               if (!hasPending()) { Toast.show('Nothing new to publish. Everything saved is already published.'); return }
+               const P = published(), pm = new Map(P.map(x => [x.id, x])), nw = saved.filter(r => !sameContent(r, pm.get(r.id))).length, gone = P.filter(r => !saved.some(x => x.id === r.id)).length;
+               if (!await confirmBox('Publish <b>' + saved.length + ' review' + (saved.length === 1 ? '' : 's') + '</b> (' + nw + ' new/edited' + (gone ? ', ' + gone + ' removed' : '') + ') to the <b>Published Preview</b>? The real website is not changed; this only updates the published copy in the database.', { title: 'Publish reviews?', ok: 'Publish' })) return;
+               try { PUB = await API.publish(); syncStore() } catch (e) { Toast.show(e.message, 'error'); return }
+               draw(); Toast.show('Published. Open Preview (eye) and choose Published to see it.')
+            }
+
+            /* ---- Preview (the single Preview button of the top bar): full website; the website's existing review cards stay and the admin reviews are added after them.
+                   Inside the window: "Saved draft" (latest saved changes, drafts marked) or "Published" (published copy only, drafts never appear). ---- */
+            const siteRow = (r, mark) => ({ name: r.reviewerName, rating: r.rating, text: r.reviewText, when: monthYear(r.reviewDate) + (mark ? ' \u00b7 Draft' : '') });
+            function preview() {
+               let stop = null, mode = 'draft', w0 = null;
+               const view = async m => {
+                  let S, P; try { S = await API.getDraft(); P = await API.getPublished(); DRAFT = S; PUB = P; syncStore() } catch (e) { Toast.show(e.message, 'error'); return }
+                  const pm = new Map(P.map(x => [x.id, x])), draft = m === 'draft';
+                  const rows = draft ? S.filter(r => r.visible !== false).map(r => siteRow(r, !sameContent(r, pm.get(r.id)))) : P.filter(r => r.visible !== false).map(r => siteRow(r, false));
+                  const warn = draft ? (isDirty() ? 'You have unsaved changes. This preview shows your last saved version. Close it and click Save Changes to include them.' : '') : (hasPending() ? 'Some saved changes are not published yet, so they are not shown here.' : '');
+                  const nS = rows.length, nH = (draft ? S : P).length - nS, hn = nH ? ' (' + nH + ' hidden)' : '';
+                  const info = nS ? nS + (draft ? ' saved' : ' published') + ' review' + (nS === 1 ? '' : 's') + hn + ' shown in Patient Reviews' + (draft ? ' (drafts marked)' : ' · drafts are not shown') + ' · scroll to Patient Reviews'
+                     : (draft ? 'No visible reviews – the Patient Reviews section is hidden in this preview.' : 'Nothing visible is published – the Patient Reviews section is hidden here.');
+                  $$('[data-md]', w0).forEach(b => { b.classList.toggle('on', b.dataset.md === m); b.setAttribute('aria-pressed', b.dataset.md === m) });
+                  $('#tmPvW', w0).innerHTML = warn ? '<div class="tm-warn">' + esc(warn) + '</div>' : '';
+                  $('#tmPvS', w0).textContent = 'Loading the real website…';
+                  stop && stop(); const host = $('#tmPvHost', w0);
+                  stop = mountSite(host, rows, r => {
+                     const s = $('#tmPvS', w0); if (!s) return;
+                     s.textContent = rows.length && r.miss && r.miss.length ? 'The review cards could not be placed on the page.' : info;
+                     setTimeout(() => { try { const el = $('iframe', w0).contentDocument.querySelector('[data-rv]'); el && el.scrollIntoView({ block: 'center' }) } catch (_) { } }, 500)
+                  })
+               };
+               Modal.open({
+                  title: 'Preview: Testimonials', size: 'full',
+                  body: `<div class="tm-pvbar"><div class="pm-seg" role="group" aria-label="Preview version"><button type="button" data-md="draft" class="on">Saved draft</button><button type="button" data-md="pub">Published</button></div><button class="btn btn-ghost btn-sm" data-vw="100%">Desktop</button><button class="btn btn-ghost btn-sm" data-vw="390px">Mobile</button><span class="hint !mt-0" id="tmPvS"></span></div>
+    <div id="tmPvW"></div><div id="tmPvHost" style="height:calc(100% - 96px);min-height:480px"></div>`,
+                  footer: '<button class="btn btn-ghost" data-close>Close preview</button>',
+                  onClose: () => stop && stop(),
+                  onMount(w) {
+                     w0 = w;
+                     w.addEventListener('click', e => {
+                        const b = e.target.closest('button'); if (!b) return;
+                        if (b.dataset.vw) $('iframe', w).style.width = b.dataset.vw;
+                        else if (b.dataset.md && b.dataset.md !== mode) { mode = b.dataset.md; view(mode) }
+                     });
+                     view(mode)
+                  }
+               })
+            }
+
+            /* ---- Add / Edit form (changes the working list only) ---- */
+            function openForm(r) {
+               const edit = !!r, max = W.length + (edit ? 0 : 1), v = r || { reviewerName: '', reviewText: '', rating: 5, reviewDate: today(), displayOrder: max }; let rating = v.rating;
+               Modal.open({
+                  title: edit ? 'Edit Review' : 'Add Review', size: 'md', body: `
+   <div class="fld"><label class="lbl" for="tfN">Reviewer name <span class="text-red-600">*</span></label><input class="input" id="tfN" maxlength="${MAX_NAME}" autocomplete="off" value="${esc(v.reviewerName)}"><div class="tm-err" data-err="name" hidden></div></div>
+   <div class="fld mt-3"><label class="lbl" for="tfT">Review text <span class="text-red-600">*</span></label><textarea class="input" id="tfT" rows="5" maxlength="${MAX_TEXT}">${esc(v.reviewText)}</textarea><div class="flex justify-between gap-3"><div class="tm-err" data-err="text" hidden></div><small class="hint ml-auto" id="tfC"></small></div></div>
+   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+    <div class="fld"><span class="lbl" id="tfRL">Rating <span class="text-red-600">*</span></span><div class="tm-rate" id="tfR" role="radiogroup" aria-labelledby="tfRL">${[1, 2, 3, 4, 5].map(i => `<button type="button" role="radio" data-r="${i}" aria-label="${i} star${i > 1 ? 's' : ''}">★</button>`).join('')}<small id="tfRV"></small></div><div class="tm-err" data-err="rating" hidden></div></div>
+    <div class="fld"><label class="lbl" for="tfD">Review date <span class="text-red-600">*</span></label><input class="input" type="date" id="tfD" max="${today()}" value="${esc(v.reviewDate)}"><div class="tm-err" data-err="date" hidden></div></div>
+    <div class="fld"><label class="lbl" for="tfO">Display order</label><input class="input" type="number" id="tfO" min="1" max="${max}" step="1" value="${esc(v.displayOrder)}"><div class="hint">1 appears first on the website.</div><div class="tm-err" data-err="order" hidden></div></div></div>
+   <p class="hint mt-3">This updates the list on this page. Click <b>Save Changes</b> in the top bar to keep it.</p>`,
+                  footer: `<button class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" id="tfOk">${edit ? 'Update Review' : 'Add Review'}</button>`,
+                  onMount(m) {
+                     const name = $('#tfN', m), text = $('#tfT', m), date = $('#tfD', m), ord = $('#tfO', m), ok = $('#tfOk', m);
+                     const paint = () => { $$('#tfR button', m).forEach(b => { b.classList.toggle('on', +b.dataset.r <= rating); b.setAttribute('aria-checked', +b.dataset.r === rating) }); $('#tfRV', m).textContent = rating + ' / 5' };
+                     const count = () => { $('#tfC', m).textContent = text.value.length + ' / ' + MAX_TEXT };
+                     const err = (k, msg) => { const e = $('[data-err="' + k + '"]', m); e.textContent = msg || ''; e.hidden = !msg };
+                     $('#tfR', m).onclick = e => { const b = e.target.closest('[data-r]'); if (b) { rating = +b.dataset.r; err('rating'); paint() } };
+                     text.oninput = count; paint(); count(); setTimeout(() => name.focus(), 60);
+                     ok.onclick = () => {
+                        const o = Number(ord.value);
+                        const p = { id: edit ? r.id : 't' + uid(), reviewerName: name.value.trim(), reviewText: text.value.trim(), rating, reviewDate: date.value, visible: edit ? r.visible !== false : true, displayOrder: o };
+                        const bad = {
+                           name: !p.reviewerName ? 'Enter the reviewer name.' : '', text: !p.reviewText ? 'Enter the review text.' : '', rating: rating >= 1 && rating <= 5 ? '' : 'Choose a rating from 1 to 5.',
+                           date: !date.value ? 'Choose the review date.' : !validDate(date.value) ? 'The review date cannot be in the future.' : '',
+                           order: Number.isInteger(o) && o >= 1 && o <= max ? '' : 'Enter a whole number from 1 to ' + max + '.'
+                        };
+                        Object.keys(bad).forEach(k => err(k, bad[k]));
+                        if (Object.values(bad).some(Boolean)) return;
+                        W = place(W, p, o); Modal.close(); Toast.show(edit ? 'Review updated. Click Save Changes to keep it.' : 'Review added. Click Save Changes to keep it.'); touch()
+                     }
+                  }
+               })
+            }
+
+            /* ---- events ---- */
+            root.addEventListener('input', e => { if (e.target.id === 'tmQ') { st.q = e.target.value; draw() } });
+            root.addEventListener('change', e => {
+               const t = e.target; if (!t.dataset || !t.dataset.vis) return; const r = W.find(x => x.id === t.dataset.vis); if (!r) return;
+               r.visible = t.checked; Toast.show(r.visible ? 'Review will be visible on the website. Click Save Changes.' : 'Review will be hidden from the website. Click Save Changes.'); touch()
+            });
+            root.addEventListener('click', async e => {
+               const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
+               if (b.id === 'tmAdd' || b.id === 'tmAdd2') return openForm();
+               if (d.pg === 'sd') return save();
+               if (d.pvw) return preview();
+               if (d.f) { st.f = d.f; return draw() }
+               const r = W.find(x => x.id === (d.id || d.edit || d.del)); if (!r) return;
+               if (d.edit) return openForm(r);
+               if (d.mv) { W = place(W, r, r.displayOrder + (+d.mv)); return touch() }
+               if (d.del && await confirmBox('Delete the review by <b>' + esc(r.reviewerName) + '</b>? Click Save Changes afterwards to keep this change.', { danger: true, ok: 'Delete', title: 'Delete review?' })) {
+                  W = renumber(W.filter(x => x.id !== r.id)); Toast.show('Review deleted. Click Save Changes to keep it.'); touch()
+               }
+            });
+
+            draw(); icons();
+            if (new URLSearchParams(location.search).get('new') === '1') { history.replaceState(null, '', location.pathname); openForm() }
+         };
+         M.testimonials = async root => {
+            try { await loadAll(); await importSiteReviews().catch(() => { }) }
+            catch (e) {
+               root.innerHTML = '<div class="card"><div class="tm-empty"><h3>Could not load testimonials</h3><p>' + esc(e.message) + '</p><button type="button" class="btn btn-primary" id="tmRetry">Try again</button></div></div>';
+               $('#tmRetry', root).onclick = () => M.testimonials(root); return
+            }
+            render(root)
+         };
+      })();
+   </script>
+</body>
+
+</html>
